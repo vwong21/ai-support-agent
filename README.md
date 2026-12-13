@@ -2,15 +2,15 @@
 
 AI customer service assistant that triages appliance orders into routed support cases. Spring Boot, Python, scikit-learn, Claude API. Takes routine requests off call agents by creating cases directly.
 
-> 📌 Atlas AI is built for a hypothetical large appliance retailer. It is a personal portfolio project, and all policies, data, and documents are invented.
+> 📌 Built for a hypothetical large appliance retailer. It is a personal portfolio project, and all policies, data, and documents are invented.
 
 ## 🧩 The problem
 
 Retailer customer service lines are often bombarded with a high volume of requests. Most of these are easy cases, but they still take time to create and send to the team that handles them.
 
-Atlas AI takes on that first layer. Customers get quick support for simple issues, and call agents are freed up for the harder calls.
+AI Agent takes on that first layer. Customers get quick support for simple issues, and call agents are freed up for the harder calls.
 
-## ✨ What Atlas AI does
+## ✨ What this agent does
 
 - 💬 Answers questions it can answer from the retailer's policies
 - 📝 Collects the details a case needs: order identifier, customer information, issue description, and product SKU
@@ -20,7 +20,7 @@ Atlas AI takes on that first layer. Customers get quick support for simple issue
 - 🙋 Hands complaints, unclear situations, and judgment calls to a human agent
 - 🚫 Declines off-topic requests
 
-Atlas AI never executes a transaction. Its output is the details needed to create a case in a CRM, where the case should go, and a proposed resolution for a person to review.
+The Support Agent never executes a transaction. Its output is the details needed to create a case in a CRM, where the case should go, and a proposed resolution for a person to review.
 
 ## ⚙️ How it works
 
