@@ -1,4 +1,4 @@
-# 🧭 Atlas AI
+# 🧭 AI Support Agent
 
 AI customer service assistant that triages appliance orders into routed support cases. Spring Boot, Python, scikit-learn, Claude API. Takes routine requests off call agents by creating cases directly.
 
