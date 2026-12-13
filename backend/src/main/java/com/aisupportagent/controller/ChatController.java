@@ -12,19 +12,22 @@ import com.aisupportagent.dto.ChatResponse;
 import com.aisupportagent.dto.ConfirmationRequest;
 import com.aisupportagent.dto.DetailsRequest;
 import com.aisupportagent.dto.testing.LogResponse;
-import com.aisupportagent.model.Case;
+import com.aisupportagent.llmmodel.AntrhopicModel;
 import com.aisupportagent.service.ChatPipeline;
 import com.aisupportagent.session.ChatSession;
 import com.aisupportagent.session.SessionStore;
+import com.anthropic.models.messages.Message;
 
 @RestController
 public class ChatController {
     private final ChatPipeline chatPipeline;
     private final SessionStore session;
+    private final AntrhopicModel model;
 
-    public ChatController(ChatPipeline chatPipeline, SessionStore session) {
+    public ChatController(ChatPipeline chatPipeline, SessionStore session, AntrhopicModel model) {
         this.chatPipeline = chatPipeline;
         this.session = session;
+        this.model = model;
     }
 
     @RequestMapping("/")
@@ -50,7 +53,13 @@ public class ChatController {
     @GetMapping("/log/{chatId}")
     public LogResponse log(@PathVariable String chatId) {
         ChatSession chat = session.get(chatId);
-        Case userCase = chat.getActiveCase();
         return new LogResponse(chatId, chat.getState(), chat.getCases(), chat.getActiveCase());
+    }
+
+    @GetMapping("/ai")
+    public String ai() {
+        Message res = model.call();
+        System.out.println(res);
+        return res.content().get(0).asText().text();
     }
 }

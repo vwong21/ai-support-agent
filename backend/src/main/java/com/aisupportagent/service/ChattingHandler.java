@@ -150,7 +150,7 @@ public class ChattingHandler implements StateHandler {
         return ChatResponse.reply(session.getChatId(), pick(openers), session.getState(), List.of(), Map.of());
     }
 
-    private ChatResponse handleGeneralQuestion() {
-        return new ChatResponse();
-    }
+    // private ChatResponse handleGeneralQuestion() {
+    // return new ChatResponse();
+    // }
 }
