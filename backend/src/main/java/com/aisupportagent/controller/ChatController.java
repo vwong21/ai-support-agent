@@ -1,5 +1,7 @@
 package com.aisupportagent.controller;
 
+import java.util.stream.Collectors;
+
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -17,6 +19,7 @@ import com.aisupportagent.service.ChatPipeline;
 import com.aisupportagent.session.ChatSession;
 import com.aisupportagent.session.SessionStore;
 import com.anthropic.models.messages.Message;
+import com.anthropic.models.messages.TextBlock;
 
 @RestController
 public class ChatController {
@@ -60,6 +63,9 @@ public class ChatController {
     public String ai() {
         Message res = model.call();
         System.out.println(res);
-        return res.content().get(0).asText().text();
+        return res.content().stream()
+                .flatMap(block -> block.text().stream())
+                .map(TextBlock::text)
+                .collect(Collectors.joining());
     }
 }
