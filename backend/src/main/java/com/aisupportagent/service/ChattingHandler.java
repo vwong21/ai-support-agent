@@ -21,9 +21,12 @@ import com.aisupportagent.dto.ClassifyRequest;
 import com.aisupportagent.dto.ClassifyResponse;
 import com.aisupportagent.dto.ConfirmationRequest;
 import com.aisupportagent.dto.DetailsRequest;
+import com.aisupportagent.llmmodel.AnthropicModel;
 import com.aisupportagent.model.Case;
 import com.aisupportagent.model.CaseType;
 import com.aisupportagent.session.ChatSession;
+import com.aisupportagent.session.Message;
+import com.aisupportagent.session.Role;
 import com.aisupportagent.session.SessionState;
 
 // Handler for sessions in CHATTING status. Case has not yet been classified
@@ -57,8 +60,9 @@ public class ChattingHandler implements StateHandler {
 
     // Configure and build restClient to make HTTP request to classifier
     private final RestClient restClient;
+    private final AnthropicModel anthropicModel;
 
-    public ChattingHandler(RestClient.Builder restClientBuilder) {
+    public ChattingHandler(RestClient.Builder restClientBuilder, AnthropicModel anthropicModel) {
         HttpClient httpClient = HttpClient.newBuilder()
                 .version(HttpClient.Version.HTTP_1_1)
                 .connectTimeout(Duration.ofSeconds(3))
@@ -71,6 +75,7 @@ public class ChattingHandler implements StateHandler {
                 .baseUrl("http://localhost:8000")
                 .requestFactory(factory)
                 .build();
+        this.anthropicModel = anthropicModel;
     }
 
     @Override
@@ -92,8 +97,7 @@ public class ChattingHandler implements StateHandler {
                     case OFF_TOPIC -> ChatResponse.reply(session.getChatId(),
                             "I can only help with orders and appliance service.", session.getState(), List.of(),
                             Map.of());
-                    case GENERAL_QUESTION -> ChatResponse.reply(session.getChatId(), "Placeholder general answer",
-                            session.getState(), List.of(), Map.of());
+                    case GENERAL_QUESTION -> handleGeneralQuestion(session);
                     case UNKNOWN -> ChatResponse.reply(session.getChatId(),
                             "Could you tell me a bit more about what you need help with?", session.getState(),
                             List.of(), Map.of());
@@ -150,7 +154,10 @@ public class ChattingHandler implements StateHandler {
         return ChatResponse.reply(session.getChatId(), pick(openers), session.getState(), List.of(), Map.of());
     }
 
-    // private ChatResponse handleGeneralQuestion() {
-    // return new ChatResponse();
-    // }
+    private ChatResponse handleGeneralQuestion(ChatSession session) {
+        List<Message> messages = session.getMessages();
+        String res = anthropicModel.call(messages);
+        session.addMessage(new Message(Role.ASSISTANT, res));
+        return ChatResponse.reply(session.getChatId(), res, session.getState(), List.of(), Map.of());
+    }
 }

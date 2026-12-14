@@ -8,7 +8,7 @@ C:\Users\User\Desktop\code\ai-support-agent\backend\src\main\java\com\aisupporta
 C:\Users\User\Desktop\code\ai-support-agent\backend\src\main\java\com\aisupportagent\dto\ConfirmationRequest.java
 C:\Users\User\Desktop\code\ai-support-agent\backend\src\main\java\com\aisupportagent\dto\DetailsRequest.java
 C:\Users\User\Desktop\code\ai-support-agent\backend\src\main\java\com\aisupportagent\dto\testing\LogResponse.java
-C:\Users\User\Desktop\code\ai-support-agent\backend\src\main\java\com\aisupportagent\llmmodel\AntrhopicModel.java
+C:\Users\User\Desktop\code\ai-support-agent\backend\src\main\java\com\aisupportagent\llmmodel\AnthropicModel.java
 C:\Users\User\Desktop\code\ai-support-agent\backend\src\main\java\com\aisupportagent\model\Case.java
 C:\Users\User\Desktop\code\ai-support-agent\backend\src\main\java\com\aisupportagent\model\CaseStatus.java
 C:\Users\User\Desktop\code\ai-support-agent\backend\src\main\java\com\aisupportagent\model\CaseType.java
