@@ -1,0 +1,116 @@
+:root {
+    --primary-bg-color: #fafaf9;
+    --chat-bg-color: #ffffff;
+    --accent-color: #2b4c7e;
+    --user-chat-color: #f3f3f1;
+}
+
+.inter-font {
+    font-family: "Inter", sans-serif;
+    font-optical-sizing: auto;
+    font-style: normal;
+}
+
+main {
+    height: 100vh;
+    border: 1px solid #e7e5e4;
+    border-radius: 12px;
+    width: 100vw;
+    background-color: var(--chat-bg-color);
+    display: flex;
+    flex-flow: column nowrap;
+}
+
+.title-container {
+    flex: 1 1 0;
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: center;
+    align-items: center;
+}
+
+.chat-session-container {
+    border-top: 1px solid #e7e5e4;
+    border-bottom: 1px solid #e7e5e4;
+    flex: 6 1 0;
+}
+
+.user-input-container {
+    flex: 1 1 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.title-padding {
+    width: 95%;
+    display: flex;
+    flex-flow: column nowrap;
+    gap: 0.35rem;
+}
+
+.title {
+    font-weight: 600;
+    font-size: 1rem;
+    color: #1c1c1c;
+}
+
+.subtitle {
+    font-size: 0.8125rem;
+    color: #5f5f5f;
+}
+
+.input-container {
+    display: flex;
+    flex-flow: row nowrap;
+    width: 95%;
+    gap: 0.5rem;
+}
+
+.user-input {
+    flex: 9 1 0;
+    border: 1px solid #d6d3d1;
+    border-radius: 0.5rem;
+    padding: 0 0.75rem;
+    min-height: 44px;
+}
+
+.user-input:focus {
+    outline: none;
+}
+
+.send-message-button {
+    flex: 1 1 0;
+    background-color: #2b4c7e;
+    color: #ffffff;
+    border: none;
+    border-radius: 0.5rem;
+    padding: 0 1.125rem;
+    min-height: 44px;
+}
+
+@media screen and (min-width: 640px) {
+}
+
+/* md: tablets */
+@media screen and (min-width: 768px) {
+    /* switch stacked layouts to rows, show horizontal nav */
+}
+
+/* lg: laptops */
+@media screen and (min-width: 1024px) {
+    main {
+        height: 90vh;
+        width: 50vw;
+    }
+}
+
+/* xl: standard desktops */
+@media screen and (min-width: 1280px) {
+    /* wider gutters or max-width adjustments */
+}
+
+/* 2xl: optional for wide monitors (1920px / 2560px) */
+@media screen and (min-width: 1536px) {
+    /* extra grid column for dashboards or galleries */
+}
