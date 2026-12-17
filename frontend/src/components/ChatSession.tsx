@@ -1,6 +1,8 @@
+import type { Message } from "../types/Message";
+
 interface ChatSessionProps {
     className?: string;
-    messages: string[];
+    messages: Message[];
 }
 
 export function ChatSession({ className = "", messages }: ChatSessionProps) {
@@ -8,7 +10,7 @@ export function ChatSession({ className = "", messages }: ChatSessionProps) {
         <section className={className}>
             <div>
                 {messages.map((message, index) => (
-                    <p key={index}>{message}</p>
+                    <p key={index}>{message.message}</p>
                 ))}
             </div>
         </section>

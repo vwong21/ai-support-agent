@@ -1,13 +1,24 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "./App.css";
 import { ChatSession } from "./components/ChatSession";
 import { Title } from "./components/Title";
 import { UserInput } from "./components/UserInput";
+import type { Message } from "./types/Message";
 
 function App() {
-    const [messages, setMessages] = useState<string[]>([]);
+    const startingMessage: Message = {
+        id: crypto.randomUUID(),
+        role: "assistant",
+        message: "Hi there! How can I help?",
+    };
+    const [messages, setMessages] = useState<Message[]>([startingMessage]);
     const onSend = (value: string) => {
-        setMessages((prev) => [...prev, value]);
+        const newMessage: Message = {
+            id: crypto.randomUUID(),
+            role: "assistant",
+            message: value,
+        };
+        setMessages((prev) => [...prev, newMessage]);
     };
 
     return (
