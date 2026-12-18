@@ -1,7 +1,9 @@
+import type { SessionState } from "./SessionState";
+
 export interface ChatResponse {
     chatId: string;
     reply: string;
-    state: string;
+    state: SessionState;
     missingFields: string[];
     details: Record<string, unknown>;
 }

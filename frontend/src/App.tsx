@@ -6,6 +6,7 @@ import { UserInput } from "./components/UserInput";
 import type { Message } from "./types/Message";
 import type { ChatResponse } from "./types/ChatResponse";
 import axios from "axios";
+import type { SessionState } from "./types/SessionState";
 
 function App() {
     const startingMessage: Message = {
@@ -15,6 +16,7 @@ function App() {
     };
 
     const [messages, setMessages] = useState<Message[]>([startingMessage]);
+    const [state, setState] = useState<SessionState>("CHATTING");
 
     const [chatId] = useState(() => crypto.randomUUID());
 
@@ -38,6 +40,7 @@ function App() {
                 message: res.data.reply,
             };
             setMessages((prev) => [...prev, reply]);
+            setState(res.data.state);
         } catch {
             setMessages((prev) => [
                 ...prev,
