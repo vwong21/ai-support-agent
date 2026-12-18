@@ -14,7 +14,7 @@
 main {
     height: 100vh;
     border: 1px solid #e7e5e4;
-    border-radius: 12px;
+    border-radius: 0.5rem;
     width: 100vw;
     background-color: var(--chat-bg-color);
     display: flex;
@@ -87,6 +87,57 @@ main {
     border-radius: 0.5rem;
     padding: 0 1.125rem;
     min-height: 44px;
+}
+
+.messages-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.75rem 0 0.75rem 0;
+    gap: 0.75rem;
+}
+
+.chat-container {
+    width: 95%;
+    display: flex;
+    flex-direction: column;
+}
+
+.chat-bubble {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.625rem 0.875rem;
+    border-radius: 0.75rem;
+    max-width: 80%;
+    overflow-wrap: anywhere;
+    white-space: pre-wrap;
+    line-height: 1.5;
+    font-weight: 400;
+}
+
+.assistant > .chat-bubble {
+    background-color: var(--user-chat-color);
+    color: #1c1c1c;
+    align-self: flex-start;
+}
+
+.user > .chat-bubble {
+    background-color: var(--accent-color);
+    color: #ffffff;
+    align-self: flex-end;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.3s ease-out forwards;
 }
 
 @media screen and (min-width: 640px) {

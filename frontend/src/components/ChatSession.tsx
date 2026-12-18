@@ -8,9 +8,14 @@ interface ChatSessionProps {
 export function ChatSession({ className = "", messages }: ChatSessionProps) {
     return (
         <section className={className}>
-            <div>
+            <div className={"messages-container"}>
                 {messages.map((message, index) => (
-                    <p key={index}>{message.message}</p>
+                    <div
+                        key={index}
+                        className={`chat-container ${message.role} fade-in`}
+                    >
+                        <div className={"chat-bubble"}>{message.message}</div>
+                    </div>
                 ))}
             </div>
         </section>

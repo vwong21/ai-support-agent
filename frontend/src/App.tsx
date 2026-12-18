@@ -15,7 +15,7 @@ function App() {
     const onSend = (value: string) => {
         const newMessage: Message = {
             id: crypto.randomUUID(),
-            role: "assistant",
+            role: "user",
             message: value,
         };
         setMessages((prev) => [...prev, newMessage]);
