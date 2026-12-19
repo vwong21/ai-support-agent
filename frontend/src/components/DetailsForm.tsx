@@ -1,6 +1,20 @@
+import { useRef, useState } from "react";
 import "../App.css";
 
 export function DetailsForm() {
+    const [firstName, setFirstName] = useState<string>("");
+    const [lastName, setLastName] = useState<string>("");
+    const [email, setEmail] = useState<string>("");
+    const [phone, setPhone] = useState<string>("");
+    const [orderType, setOrderType] = useState<
+        "orderNumber" | "purchaseOrder" | "contractId"
+    >("orderNumber");
+    const [orderId, setOrderId] = useState<string>("");
+    const [skus, setSkus] = useState<string>("");
+    const [description, setDescription] = useState<string>("");
+    const [photos, setPhotos] = useState<File[]>([]);
+    const documentsInputRef = useRef<HTMLInputElement>(null);
+
     return (
         <div className={"form-container fade-in"}>
             <form className="details-container chat-bubble">
@@ -17,6 +31,8 @@ export function DetailsForm() {
                             type="text"
                             autoComplete="given-name"
                             className="form-input"
+                            value={firstName}
+                            onChange={(e) => setFirstName(e.target.value)}
                         />
                     </div>
                     <div className={"last-name"}>
@@ -28,6 +44,8 @@ export function DetailsForm() {
                             type="text"
                             autoComplete="family-name"
                             className="form-input"
+                            value={lastName}
+                            onChange={(e) => setLastName(e.target.value)}
                         />
                     </div>
                 </div>
@@ -41,6 +59,8 @@ export function DetailsForm() {
                             type="email"
                             autoComplete="email"
                             className="form-input"
+                            value={email}
+                            onChange={(e) => setEmail(e.target.value)}
                         />
                     </div>
                 </div>
@@ -53,6 +73,8 @@ export function DetailsForm() {
                         type="tel"
                         autoComplete="tel"
                         className="form-input"
+                        value={phone}
+                        onChange={(e) => setPhone(e.target.value)}
                     />
                 </div>
                 <div className={"order-details-container"}>
@@ -64,6 +86,17 @@ export function DetailsForm() {
                             id="order-type"
                             name="orderType"
                             className="form-input"
+                            value={orderType}
+                            onChange={(e) => {
+                                const value = e.target.value;
+                                if (
+                                    value === "orderNumber" ||
+                                    value === "purchaseOrder" ||
+                                    value === "contractId"
+                                ) {
+                                    setOrderType(value);
+                                }
+                            }}
                         >
                             <option value="orderNumber">Order number</option>
                             <option value="purchaseOrder">
@@ -80,6 +113,8 @@ export function DetailsForm() {
                             id="order-id-input"
                             type="text"
                             className="form-input"
+                            value={orderId}
+                            onChange={(e) => setOrderId(e.target.value)}
                         />
                     </div>
                 </div>
@@ -87,7 +122,13 @@ export function DetailsForm() {
                     <label htmlFor="skus-input" className="form-label">
                         Item SKUs (leave blank for the whole order)
                     </label>
-                    <input id="skus-input" type="text" className="form-input" />
+                    <input
+                        id="skus-input"
+                        type="text"
+                        className="form-input"
+                        value={skus}
+                        onChange={(e) => setSkus(e.target.value)}
+                    />
                 </div>
                 <div className={"description-container"}>
                     <label htmlFor="description-input" className="form-label">
@@ -97,10 +138,42 @@ export function DetailsForm() {
                         id="description-input"
                         rows={3}
                         className="form-input"
+                        value={description}
+                        onChange={(e) => setDescription(e.target.value)}
                     />
                 </div>
-                <div className={"documents-container"}></div>
-                <div className={"submit-container"}></div>
+                <div className={"documents-container"}>
+                    <input
+                        ref={documentsInputRef}
+                        id="documents-input"
+                        type="file"
+                        accept="image/jpeg,image/png"
+                        multiple
+                        hidden
+                        onChange={(e) =>
+                            setPhotos(Array.from(e.target.files ?? []))
+                        }
+                    />
+                    <button
+                        type="button"
+                        onClick={() => documentsInputRef.current?.click()}
+                        className={"add-photos-button"}
+                    >
+                        Add photos (optional)
+                    </button>
+                    {photos.length > 0 && (
+                        <ul className={"file-list"}>
+                            {photos.map((photo) => (
+                                <li key={`${photo.name}-${photo.lastModified}`}>
+                                    {photo.name}
+                                </li>
+                            ))}
+                        </ul>
+                    )}
+                </div>
+                <div className={"submit-container"}>
+                    <p>Submit</p>
+                </div>
             </form>
         </div>
     );
