@@ -1,11 +1,17 @@
 import type { Message } from "../types/Message";
+import { DetailsForm } from "./DetailsForm";
 
 interface ChatSessionProps {
     className?: string;
     messages: Message[];
+    state: "CHATTING" | "COLLECTING" | "CONFIRMATION";
 }
 
-export function ChatSession({ className = "", messages }: ChatSessionProps) {
+export function ChatSession({
+    className = "",
+    messages,
+    state = "CHATTING",
+}: ChatSessionProps) {
     return (
         <section className={className}>
             <div className={"messages-container"}>
@@ -17,6 +23,7 @@ export function ChatSession({ className = "", messages }: ChatSessionProps) {
                         <div className={"chat-bubble"}>{message.message}</div>
                     </div>
                 ))}
+                {state == "COLLECTING" && <DetailsForm />}
             </div>
         </section>
     );

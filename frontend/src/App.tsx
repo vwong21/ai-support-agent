@@ -59,6 +59,7 @@ function App() {
             <ChatSession
                 className={"chat-session-container"}
                 messages={messages}
+                state={state}
             />
             <UserInput className={"user-input-container"} onSend={onSend} />
         </main>
