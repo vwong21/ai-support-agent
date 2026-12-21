@@ -1,23 +1,45 @@
-import { useRef, useState } from "react";
+import { useRef, useState, type SubmitEvent } from "react";
 import "../App.css";
+import type { OrderType, Details } from "../types/Details";
 
-export function DetailsForm() {
+interface DetailsFormProps {
+    onSubmit: (details: Details) => void;
+    submitting: boolean;
+}
+
+export function DetailsForm({ onSubmit, submitting }: DetailsFormProps) {
     const [firstName, setFirstName] = useState<string>("");
     const [lastName, setLastName] = useState<string>("");
     const [email, setEmail] = useState<string>("");
     const [phone, setPhone] = useState<string>("");
-    const [orderType, setOrderType] = useState<
-        "orderNumber" | "purchaseOrder" | "contractId"
-    >("orderNumber");
+    const [orderType, setOrderType] = useState<OrderType>("orderNumber");
     const [orderId, setOrderId] = useState<string>("");
     const [skus, setSkus] = useState<string>("");
     const [description, setDescription] = useState<string>("");
     const [photos, setPhotos] = useState<File[]>([]);
     const documentsInputRef = useRef<HTMLInputElement>(null);
 
+    const handleSubmit = (e: SubmitEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        onSubmit({
+            firstName: firstName.trim(),
+            lastName: lastName.trim(),
+            email: email.trim(),
+            phoneNumber: phone.trim() || undefined,
+            orderType,
+            orderId: orderId.trim(),
+            skus: skus.split(/[\s,]+/).filter(Boolean),
+            description: description.trim(),
+            photos,
+        });
+    };
+
     return (
         <div className={"form-container fade-in"}>
-            <form className="details-container chat-bubble">
+            <form
+                className="details-container chat-bubble"
+                onSubmit={handleSubmit}
+            >
                 <div className={"customer-name"}>
                     <div className={"first-name"}>
                         <label
@@ -172,7 +194,9 @@ export function DetailsForm() {
                     )}
                 </div>
                 <div className={"submit-container"}>
-                    <p>Submit</p>
+                    <button type="submit" disabled={submitting}>
+                        {submitting ? "Submitting..." : "Submit details"}
+                    </button>
                 </div>
             </form>
         </div>

@@ -7,49 +7,97 @@ import type { Message } from "./types/Message";
 import type { ChatResponse } from "./types/ChatResponse";
 import axios from "axios";
 import type { SessionState } from "./types/SessionState";
+import type { DetailsRequestBody } from "./types/DetailsRequestBody";
+import type { Details } from "./types/Details";
+
+const assistantMessage = (text: string): Message => ({
+    id: crypto.randomUUID(),
+    role: "assistant",
+    message: text,
+});
+
+function toDetailsBody(
+    chatId: string,
+    d: Details,
+    photoKeys: string[],
+): DetailsRequestBody {
+    const body: DetailsRequestBody = {
+        chatId,
+        firstName: d.firstName,
+        lastName: d.lastName,
+        email: d.email,
+        phoneNumber: d.phoneNumber,
+        skus: d.skus,
+        description: d.description,
+        photos: photoKeys,
+    };
+    body[d.orderType] = d.orderId; // contractId, purchaseOrder or orderNumber
+    return body;
+}
 
 function App() {
-    const startingMessage: Message = {
-        id: crypto.randomUUID(),
-        role: "assistant",
-        message: "Hi there! How can I help?",
-    };
-
-    const [messages, setMessages] = useState<Message[]>([startingMessage]);
+    const [messages, setMessages] = useState<Message[]>([
+        assistantMessage("Hi there! How can I help?"),
+    ]);
     const [state, setState] = useState<SessionState>("CHATTING");
-
+    const [submitting, setSubmitting] = useState(false);
     const [chatId] = useState(() => crypto.randomUUID());
 
     const onSend = async (value: string) => {
-        const userMessage: Message = {
-            id: crypto.randomUUID(),
-            role: "user",
-            message: value,
-        };
-        setMessages((prev) => [...prev, userMessage]);
+        setMessages((prev) => [
+            ...prev,
+            { id: crypto.randomUUID(), role: "user", message: value },
+        ]);
 
         try {
             const res = await axios.post<ChatResponse>(
                 import.meta.env.VITE_CHAT_URL,
                 { chatId, message: value },
             );
-
-            const reply: Message = {
-                id: crypto.randomUUID(),
-                role: "assistant",
-                message: res.data.reply,
-            };
-            setMessages((prev) => [...prev, reply]);
+            setMessages((prev) => [...prev, assistantMessage(res.data.reply)]);
             setState(res.data.state);
         } catch {
             setMessages((prev) => [
                 ...prev,
-                {
-                    id: crypto.randomUUID(),
-                    role: "assistant",
-                    message: "Sorry, something went wrong. Please try again.",
-                },
+                assistantMessage(
+                    "Sorry, something went wrong. Please try again.",
+                ),
             ]);
+        }
+    };
+
+    async function uploadPhoto(file: File): Promise<string> {
+        const form = new FormData();
+        form.append("chatId", chatId);
+        form.append("file", file);
+        const res = await axios.post<{ key: string }>(
+            import.meta.env.VITE_UPLOAD_URL,
+            form,
+        );
+        return res.data.key;
+    }
+
+    const detailsOnSubmit = async (details: Details) => {
+        setSubmitting(true);
+        try {
+            const photoKeys = await Promise.all(
+                details.photos.map(uploadPhoto),
+            );
+            const res = await axios.post<ChatResponse>(
+                import.meta.env.VITE_CHAT_URL,
+                toDetailsBody(chatId, details, photoKeys),
+            );
+            setMessages((prev) => [...prev, assistantMessage(res.data.reply)]);
+            setState(res.data.state);
+        } catch {
+            setMessages((prev) => [
+                ...prev,
+                assistantMessage(
+                    "Sorry, something went wrong. Please try again.",
+                ),
+            ]);
+        } finally {
+            setSubmitting(false);
         }
     };
 
@@ -60,6 +108,8 @@ function App() {
                 className={"chat-session-container"}
                 messages={messages}
                 state={state}
+                onDetailsSubmit={detailsOnSubmit}
+                submitting={submitting}
             />
             <UserInput className={"user-input-container"} onSend={onSend} />
         </main>
