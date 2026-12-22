@@ -5,9 +5,14 @@ import type { OrderType, Details } from "../types/Details";
 interface DetailsFormProps {
     onSubmit: (details: Details) => void;
     submitting: boolean;
+    missingDetails: string[];
 }
 
-export function DetailsForm({ onSubmit, submitting }: DetailsFormProps) {
+export function DetailsForm({
+    onSubmit,
+    submitting,
+    missingDetails,
+}: DetailsFormProps) {
     const [firstName, setFirstName] = useState<string>("");
     const [lastName, setLastName] = useState<string>("");
     const [email, setEmail] = useState<string>("");
@@ -201,6 +206,12 @@ export function DetailsForm({ onSubmit, submitting }: DetailsFormProps) {
                 >
                     {submitting ? "Submitting..." : "Submit details"}
                 </button>
+                {missingDetails.length > 0 && (
+                    <div className={"missing-details"}>
+                        <p>Please review the following missing fields:</p>
+                        <p>{missingDetails.join(", ")}</p>
+                    </div>
+                )}
             </form>
         </div>
     );

@@ -42,6 +42,7 @@ function App() {
     const [state, setState] = useState<SessionState>("CHATTING");
     const [submitting, setSubmitting] = useState(false);
     const [chatId] = useState(() => crypto.randomUUID());
+    const [missingDetails, setMissingDetails] = useState<string[]>([]);
 
     const onSend = async (value: string) => {
         setMessages((prev) => [
@@ -88,8 +89,15 @@ function App() {
                 import.meta.env.VITE_DETAILS_URL,
                 toDetailsBody(chatId, details, photoKeys),
             );
-            setMessages((prev) => [...prev, assistantMessage(res.data.reply)]);
-            setState(res.data.state);
+            if (res.data.missingFields.length > 0) {
+                setMissingDetails(res.data.missingFields);
+            } else {
+                setMessages((prev) => [
+                    ...prev,
+                    assistantMessage(res.data.reply),
+                ]);
+                setState(res.data.state);
+            }
         } catch {
             setMessages((prev) => [
                 ...prev,
@@ -111,8 +119,13 @@ function App() {
                 state={state}
                 onDetailsSubmit={onDetailsSubmit}
                 submitting={submitting}
+                missingDetails={missingDetails}
             />
-            <UserInput className={"user-input-container"} onSend={onSend} />
+            <UserInput
+                className={"user-input-container"}
+                onSend={onSend}
+                state={state}
+            />
         </main>
     );
 }

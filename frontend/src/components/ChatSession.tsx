@@ -8,6 +8,7 @@ interface ChatSessionProps {
     state: "CHATTING" | "COLLECTING" | "CONFIRMATION";
     onDetailsSubmit: (details: Details) => void;
     submitting: boolean;
+    missingDetails: string[];
 }
 
 export function ChatSession({
@@ -16,6 +17,7 @@ export function ChatSession({
     state = "CHATTING",
     onDetailsSubmit,
     submitting,
+    missingDetails,
 }: ChatSessionProps) {
     return (
         <section className={className}>
@@ -32,6 +34,7 @@ export function ChatSession({
                     <DetailsForm
                         onSubmit={onDetailsSubmit}
                         submitting={submitting}
+                        missingDetails={missingDetails}
                     />
                 )}
             </div>
