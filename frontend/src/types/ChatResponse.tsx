@@ -1,3 +1,4 @@
+import type { ConfirmationDetails } from "./ConfirmationDetails";
 import type { SessionState } from "./SessionState";
 
 export interface ChatResponse {
@@ -5,5 +6,5 @@ export interface ChatResponse {
     reply: string;
     state: SessionState;
     missingFields: string[];
-    details: Record<string, unknown>;
+    details: ConfirmationDetails;
 }

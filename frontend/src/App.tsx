@@ -9,6 +9,7 @@ import axios from "axios";
 import type { SessionState } from "./types/SessionState";
 import type { DetailsRequestBody } from "./types/DetailsRequestBody";
 import type { Details } from "./types/Details";
+import type { ConfirmationDetails } from "./types/ConfirmationDetails";
 
 const assistantMessage = (text: string): Message => ({
     id: crypto.randomUUID(),
@@ -43,6 +44,8 @@ function App() {
     const [submitting, setSubmitting] = useState(false);
     const [chatId] = useState(() => crypto.randomUUID());
     const [missingDetails, setMissingDetails] = useState<string[]>([]);
+    const [confirmationDetails, setConfirmationDetails] =
+        useState<ConfirmationDetails>();
 
     const onSend = async (value: string) => {
         setMessages((prev) => [
@@ -97,6 +100,8 @@ function App() {
                     assistantMessage(res.data.reply),
                 ]);
                 setState(res.data.state);
+                setConfirmationDetails(res.data.details);
+                setMissingDetails([]);
             }
         } catch {
             setMessages((prev) => [
@@ -120,6 +125,7 @@ function App() {
                 onDetailsSubmit={onDetailsSubmit}
                 submitting={submitting}
                 missingDetails={missingDetails}
+                confirmationDetails={confirmationDetails}
             />
             <UserInput
                 className={"user-input-container"}

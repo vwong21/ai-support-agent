@@ -1,5 +1,7 @@
+import type { ConfirmationDetails } from "../types/ConfirmationDetails";
 import type { Details } from "../types/Details";
 import type { Message } from "../types/Message";
+import { Confirmation } from "./Confirmation";
 import { DetailsForm } from "./DetailsForm";
 
 interface ChatSessionProps {
@@ -9,6 +11,7 @@ interface ChatSessionProps {
     onDetailsSubmit: (details: Details) => void;
     submitting: boolean;
     missingDetails: string[];
+    confirmationDetails?: ConfirmationDetails;
 }
 
 export function ChatSession({
@@ -18,6 +21,7 @@ export function ChatSession({
     onDetailsSubmit,
     submitting,
     missingDetails,
+    confirmationDetails,
 }: ChatSessionProps) {
     return (
         <section className={className}>
@@ -30,12 +34,15 @@ export function ChatSession({
                         <div className={"chat-bubble"}>{message.message}</div>
                     </div>
                 ))}
-                {state == "COLLECTING" && (
+                {state === "COLLECTING" && (
                     <DetailsForm
                         onSubmit={onDetailsSubmit}
                         submitting={submitting}
                         missingDetails={missingDetails}
                     />
+                )}
+                {state === "CONFIRMATION" && (
+                    <Confirmation confirmationDetails={confirmationDetails} />
                 )}
             </div>
         </section>
