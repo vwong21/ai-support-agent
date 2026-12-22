@@ -193,11 +193,14 @@ export function DetailsForm({ onSubmit, submitting }: DetailsFormProps) {
                         </ul>
                     )}
                 </div>
-                <div className={"submit-container"}>
-                    <button type="submit" disabled={submitting}>
-                        {submitting ? "Submitting..." : "Submit details"}
-                    </button>
-                </div>
+
+                <button
+                    type="submit"
+                    disabled={submitting}
+                    className={"submit-button"}
+                >
+                    {submitting ? "Submitting..." : "Submit details"}
+                </button>
             </form>
         </div>
     );

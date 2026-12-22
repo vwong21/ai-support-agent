@@ -77,14 +77,15 @@ function App() {
         return res.data.key;
     }
 
-    const detailsOnSubmit = async (details: Details) => {
+    const onDetailsSubmit = async (details: Details) => {
         setSubmitting(true);
         try {
+            console.log(state);
             const photoKeys = await Promise.all(
                 details.photos.map(uploadPhoto),
             );
             const res = await axios.post<ChatResponse>(
-                import.meta.env.VITE_CHAT_URL,
+                import.meta.env.VITE_DETAILS_URL,
                 toDetailsBody(chatId, details, photoKeys),
             );
             setMessages((prev) => [...prev, assistantMessage(res.data.reply)]);
@@ -108,7 +109,7 @@ function App() {
                 className={"chat-session-container"}
                 messages={messages}
                 state={state}
-                onDetailsSubmit={detailsOnSubmit}
+                onDetailsSubmit={onDetailsSubmit}
                 submitting={submitting}
             />
             <UserInput className={"user-input-container"} onSend={onSend} />
