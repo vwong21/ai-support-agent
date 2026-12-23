@@ -54,7 +54,7 @@ You'll need Git, Python, Java, Maven, Node.js, and an Anthropic API key. The app
  
 ```powershell
 git clone https://github.com/vwong21/ai-support-agent.git
-cd <repo-folder>
+cd ai-support-agent
 ```
  
 Reach out to me for the `.env` files. 🔐 Never commit real keys.
