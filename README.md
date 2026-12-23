@@ -53,11 +53,11 @@ You'll need Git, Python, Java, Maven, Node.js, and an Anthropic API key. The app
 ### Setup
  
 ```powershell
-git clone https://github.com/vwong21/ai-support-agent.git
-cd ai-support-agent
+git clone <repo-url>
+cd <repo-folder>
 ```
  
-Reach out to me for the `.env` files. 🔐 Never commit real keys.
+Two of the services need their own `.env` file. Email me at vincentwong5609@gmail.com to get them, then place each one in its service folder before starting the app. 🔐 Never commit real keys.
  
 ### Terminal 1: ML service
  
