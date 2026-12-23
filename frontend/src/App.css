@@ -259,6 +259,106 @@ main {
     font-style: italic;
 }
 
+/* Confirmation summary styles */
+.summary-card {
+    border: 1px solid #e7e5e4;
+    border-radius: 0.5rem;
+    background-color: var(--chat-bg-color);
+}
+
+.summary-row {
+    display: grid;
+    grid-template-columns: 7rem 1fr auto;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.25rem 0.875rem;
+    border-bottom: 1px solid #eeeeec;
+}
+
+.summary-card > .summary-row:last-child {
+    border-bottom: none;
+}
+
+.summary-label {
+    font-size: 0.875rem;
+    color: #5f5f5f;
+}
+
+.summary-value {
+    color: #1c1c1c;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.summary-edit {
+    appearance: none;
+    background: none;
+    border: none;
+    padding: 0 0.25rem;
+    min-height: 44px;
+    color: var(--accent-color);
+    font: inherit;
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+
+.summary-edit:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 2px;
+}
+
+.summary-edit:disabled {
+    color: #5f5f5f;
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* the row while it is being edited */
+.summary-row.editing {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    padding: 0.75rem 0.875rem;
+}
+
+.summary-editor {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.summary-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+.summary-actions .summary-edit:first-child {
+    font-weight: 600;
+}
+
+/* confirm button under the card */
+.summary-card + .submit-button {
+    margin-top: 0.75rem;
+}
+
+.submit-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* narrow screens: label sits above the value */
+@media screen and (max-width: 30rem) {
+    .summary-row {
+        grid-template-columns: 1fr auto;
+        gap: 0 0.75rem;
+    }
+
+    .summary-label {
+        grid-column: 1 / -1;
+        padding-top: 0.5rem;
+    }
+}
+
 @media screen and (min-width: 640px) {
 }
 

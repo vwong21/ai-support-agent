@@ -84,7 +84,6 @@ function App() {
     const onDetailsSubmit = async (details: Details) => {
         setSubmitting(true);
         try {
-            console.log(state);
             const photoKeys = await Promise.all(
                 details.photos.map(uploadPhoto),
             );
@@ -115,6 +114,40 @@ function App() {
         }
     };
 
+    const onConfirm = async (
+        confirmed: boolean,
+        corrected?: Record<string, unknown>,
+    ) => {
+        setSubmitting(true);
+        try {
+            const res = await axios.post<ChatResponse>(
+                import.meta.env.VITE_CONFIRM_URL,
+                { chatId, confirmed, corrected },
+            );
+            setMessages((prev) => [...prev, assistantMessage(res.data.reply)]);
+            setState(res.data.state);
+            // a correction stays in CONFIRMATION with updated details,
+            // a confirmed submit returns to CHATTING with nothing to show
+            setConfirmationDetails(
+                res.data.state === "CONFIRMATION"
+                    ? res.data.details
+                    : undefined,
+            );
+            if (res.data.state !== "CONFIRMATION") {
+                setMissingDetails([]);
+            }
+        } catch {
+            setMessages((prev) => [
+                ...prev,
+                assistantMessage(
+                    "Sorry, something went wrong. Please try again.",
+                ),
+            ]);
+        } finally {
+            setSubmitting(false);
+        }
+    };
+
     return (
         <main className={"inter-font"}>
             <Title className={"title-container"} />
@@ -126,6 +159,7 @@ function App() {
                 submitting={submitting}
                 missingDetails={missingDetails}
                 confirmationDetails={confirmationDetails}
+                onConfirm={onConfirm}
             />
             <UserInput
                 className={"user-input-container"}

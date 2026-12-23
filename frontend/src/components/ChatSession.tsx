@@ -1,27 +1,33 @@
 import type { ConfirmationDetails } from "../types/ConfirmationDetails";
 import type { Details } from "../types/Details";
 import type { Message } from "../types/Message";
+import type { SessionState } from "../types/SessionState";
 import { Confirmation } from "./Confirmation";
 import { DetailsForm } from "./DetailsForm";
 
 interface ChatSessionProps {
     className?: string;
     messages: Message[];
-    state: "CHATTING" | "COLLECTING" | "CONFIRMATION";
+    state: SessionState;
     onDetailsSubmit: (details: Details) => void;
     submitting: boolean;
     missingDetails: string[];
     confirmationDetails?: ConfirmationDetails;
+    onConfirm: (
+        confirmed: boolean,
+        corrected?: Record<string, unknown>,
+    ) => void;
 }
 
 export function ChatSession({
     className = "",
     messages,
-    state = "CHATTING",
+    state,
     onDetailsSubmit,
     submitting,
     missingDetails,
     confirmationDetails,
+    onConfirm,
 }: ChatSessionProps) {
     return (
         <section className={className}>
@@ -41,8 +47,12 @@ export function ChatSession({
                         missingDetails={missingDetails}
                     />
                 )}
-                {state === "CONFIRMATION" && (
-                    <Confirmation confirmationDetails={confirmationDetails} />
+                {state === "CONFIRMATION" && confirmationDetails && (
+                    <Confirmation
+                        confirmationDetails={confirmationDetails}
+                        submitting={submitting}
+                        onConfirm={onConfirm}
+                    />
                 )}
             </div>
         </section>
