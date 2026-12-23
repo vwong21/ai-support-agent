@@ -121,13 +121,11 @@ function App() {
         setSubmitting(true);
         try {
             const res = await axios.post<ChatResponse>(
-                import.meta.env.VITE_CONFIRM_URL,
+                import.meta.env.VITE_CONFIRMATION_URL,
                 { chatId, confirmed, corrected },
             );
             setMessages((prev) => [...prev, assistantMessage(res.data.reply)]);
             setState(res.data.state);
-            // a correction stays in CONFIRMATION with updated details,
-            // a confirmed submit returns to CHATTING with nothing to show
             setConfirmationDetails(
                 res.data.state === "CONFIRMATION"
                     ? res.data.details
@@ -135,6 +133,12 @@ function App() {
             );
             if (res.data.state !== "CONFIRMATION") {
                 setMissingDetails([]);
+                setMessages((prev) => [
+                    ...prev,
+                    assistantMessage(
+                        "Is there anything else I can help you with?",
+                    ),
+                ]);
             }
         } catch {
             setMessages((prev) => [

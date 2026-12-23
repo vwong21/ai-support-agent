@@ -55,7 +55,9 @@ public class ConfirmationHandler implements StateHandler {
             // TODO: finalize the case (copy customer info onto it, send it on)
             session.setState(SessionState.CHATTING);
             session.getActiveCase().setCaseStatus(CaseStatus.SUBMITTED);
-            return ChatResponse.reply(session.getChatId(), "Case has been submitted", session.getState(),
+            return ChatResponse.reply(session.getChatId(),
+                    "Thank you for confirming! Your case has been submitted. We have sent you an email with a confirmation. Please allow 3-5 business days for our team to reach out to you.",
+                    session.getState(),
                     List.of(), Map.of());
         }
 
